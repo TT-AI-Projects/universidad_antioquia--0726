@@ -427,7 +427,7 @@ const CFG = {
     region: 'East US',
     fechaPrecios: '2026-07',
     trm: 4100,                 // COP por USD (editable en UI)
-    implementacionCOP: 1700000, // Puesta en marcha (sin IVA en la base; IVA se aplica aparte)
+    implementacionCOP: 2000000, // Puesta en marcha (sin IVA en la base; IVA se aplica aparte)
     iva: 0.19
 };
 
@@ -542,12 +542,12 @@ function initResumenInversion() {
         const totalAzure = RECURSOS.reduce((s, r) => s + costoRecursoCOP(r), 0);
         const implConIVA = CFG.implementacionCOP * (1 + CFG.iva);
         const mes1 = implConIVA + totalAzure;
-        const mes2 = totalAzure;
+        const mes2Fijo = 1900000 * (1 + CFG.iva); // A partir del mes 2: valor fijo cerrado (con IVA 19%)
         grid.innerHTML = `
-            <div class="total-item"><span>Recursos en nube (Azure, sin IVA)</span><strong>${fmtCOP(totalAzure)}/mes</strong></div>
+            <div class="total-item"><span>Recursos en nube (Azure, sin IVA)</span><strong>&asymp; ${fmtCOP(totalAzure)}/mes</strong></div>
             <div class="total-item"><span>Puesta en marcha (con IVA 19%)</span><strong>${fmtCOP(implConIVA)}</strong></div>
             <div class="total-item total-mes1"><span><strong>Mes 1</strong> (implementación + nube)</span><strong>${fmtCOP(mes1)}</strong></div>
-            <div class="total-item total-mes2"><span><strong>Mes 2+</strong> (solo nube)</span><strong>${fmtCOP(mes2)}/mes</strong></div>
+            <div class="total-item total-mes2"><span><strong>A partir del mes 2</strong> (solo nube)</span><strong>&asymp; ${fmtCOP(mes2Fijo)}/mes</strong></div>
         `;
     }
 
